@@ -12,11 +12,16 @@ import {
 } from 'react-native';
 
 import { Feather } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
 import { loginUser } from '../../services/authService';
 import { saveToken } from '../../services/storageService';
 import { colors } from '../../theme/colors';
 
 export default function LoginScreen() {
+  const router = useRouter();
+
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -43,6 +48,7 @@ export default function LoginScreen() {
         'Login Successful',
         `Welcome ${user.firstName}!`
       );
+
     } catch (error) {
       Alert.alert(
         'Login Failed',
@@ -56,113 +62,131 @@ export default function LoginScreen() {
   };
 
   return (
-    <ScrollView
-      contentContainerStyle={styles.container}
-      keyboardShouldPersistTaps="handled"
-    >
-      {/* App Logo */}
-      <View style={styles.logoContainer}>
-        <Feather
-          name="globe"
-          size={40}
-          color={colors.white}
-        />
-      </View>
-
-      <Text style={styles.logo}>TravelMate</Text>
-
-      <Text style={styles.subtitle}>
-        Explore the world with us
-      </Text>
-
-      <Text style={styles.heading}>Welcome Back!</Text>
-
-      <Text style={styles.description}>
-        Sign in to continue your journey.
-      </Text>
-
-      {/* Username */}
-      <Text style={styles.label}>Username</Text>
-
-      <View style={styles.inputContainer}>
-        <Feather
-          name="user"
-          size={20}
-          color={colors.textSecondary}
-        />
-
-        <TextInput
-          style={styles.input}
-          placeholder="Enter your username"
-          placeholderTextColor={colors.textSecondary}
-          value={username}
-          onChangeText={setUsername}
-          autoCapitalize="none"
-          autoCorrect={false}
-        />
-      </View>
-
-      {/* Password */}
-      <Text style={styles.label}>Password</Text>
-
-      <View style={styles.inputContainer}>
-        <Feather
-          name="lock"
-          size={20}
-          color={colors.textSecondary}
-        />
-
-        <TextInput
-          style={styles.input}
-          placeholder="Enter your password"
-          placeholderTextColor={colors.textSecondary}
-          value={password}
-          onChangeText={setPassword}
-          secureTextEntry={!showPassword}
-          autoCapitalize="none"
-        />
-
-        <TouchableOpacity
-          style={styles.eyeButton}
-          onPress={() => setShowPassword(!showPassword)}
-          accessibilityLabel={
-            showPassword ? 'Hide password' : 'Show password'
-          }
-        >
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView
+        contentContainerStyle={styles.container}
+        keyboardShouldPersistTaps="handled"
+      >
+        {/* App Logo */}
+        <View style={styles.logoContainer}>
           <Feather
-            name={showPassword ? 'eye' : 'eye-off'}
+            name="globe"
+            size={40}
+            color={colors.white}
+          />
+        </View>
+
+        <Text style={styles.logo}>TravelMate</Text>
+
+        <Text style={styles.subtitle}>
+          Explore the world with us
+        </Text>
+
+        <Text style={styles.heading}>Welcome Back!</Text>
+
+        <Text style={styles.description}>
+          Sign in to continue your journey.
+        </Text>
+
+        {/* Username */}
+        <Text style={styles.label}>Username</Text>
+
+        <View style={styles.inputContainer}>
+          <Feather
+            name="user"
             size={20}
             color={colors.textSecondary}
           />
+
+          <TextInput
+            style={styles.input}
+            placeholder="Enter your username"
+            placeholderTextColor={colors.textSecondary}
+            value={username}
+            onChangeText={setUsername}
+            autoCapitalize="none"
+            autoCorrect={false}
+          />
+        </View>
+
+        {/* Password */}
+        <Text style={styles.label}>Password</Text>
+
+        <View style={styles.inputContainer}>
+          <Feather
+            name="lock"
+            size={20}
+            color={colors.textSecondary}
+          />
+
+          <TextInput
+            style={styles.input}
+            placeholder="Enter your password"
+            placeholderTextColor={colors.textSecondary}
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry={!showPassword}
+            autoCapitalize="none"
+            autoCorrect={false}
+          />
+
+          <TouchableOpacity
+            style={styles.eyeButton}
+            onPress={() => setShowPassword(!showPassword)}
+            accessibilityLabel={
+              showPassword ? 'Hide password' : 'Show password'
+            }
+          >
+            <Feather
+              name={showPassword ? 'eye' : 'eye-off'}
+              size={20}
+              color={colors.textSecondary}
+            />
+          </TouchableOpacity>
+        </View>
+
+        {/* Sign In Button */}
+        <TouchableOpacity
+          style={[
+            styles.button,
+            loading && styles.disabledButton,
+          ]}
+          onPress={handleLogin}
+          disabled={loading}
+        >
+          {loading ? (
+            <ActivityIndicator color={colors.white} />
+          ) : (
+            <Text style={styles.buttonText}>Sign In</Text>
+          )}
         </TouchableOpacity>
-      </View>
 
-      {/* Sign In Button */}
-      <TouchableOpacity
-        style={[
-          styles.button,
-          loading && styles.disabledButton,
-        ]}
-        onPress={handleLogin}
-        disabled={loading}
-      >
-        {loading ? (
-          <ActivityIndicator color={colors.white} />
-        ) : (
-          <Text style={styles.buttonText}>Sign In</Text>
-        )}
-      </TouchableOpacity>
+        {/* Registration Navigation */}
+        <View style={styles.footer}>
+          <Text style={styles.footerText}>
+            Don't have an account?
+          </Text>
 
-      {/* Registration */}
-      <Text style={styles.footer}>
-        Don't have an account?
-        <Text style={styles.register}> Register</Text>
-      </Text>
-    </ScrollView>
+          <TouchableOpacity
+            style={styles.registerButton}
+            onPress={() => router.push('/register')}
+            disabled={loading}
+          >
+            <Text style={styles.register}>Register</Text>
+          </TouchableOpacity>
+        </View>
+
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+
   container: {
     flexGrow: 1,
     justifyContent: 'center',
@@ -263,9 +287,22 @@ const styles = StyleSheet.create({
   },
 
   footer: {
-    textAlign: 'center',
-    marginTop: 25,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 15,
+  },
+
+  footerText: {
     color: colors.textSecondary,
+  },
+
+  registerButton: {
+    minHeight: 48,
+    minWidth: 48,
+    paddingHorizontal: 8,
+    justifyContent: 'center',
   },
 
   register: {
@@ -273,3 +310,4 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+demo acc
