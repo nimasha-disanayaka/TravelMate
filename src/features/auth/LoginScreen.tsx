@@ -16,7 +16,12 @@ import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { loginUser } from '../../services/authService';
-import { saveToken } from '../../services/storageService';
+
+import {
+  saveToken,
+  saveUserName,
+} from '../../services/storageService';
+
 import { colors } from '../../theme/colors';
 
 export default function LoginScreen() {
@@ -37,17 +42,20 @@ export default function LoginScreen() {
     setLoading(true);
 
     try {
+      // Call DummyJSON API
       const user = await loginUser(
         username.trim(),
         password
       );
 
+      // Save authentication token
       await saveToken(user.accessToken);
 
-      Alert.alert(
-        'Login Successful',
-        `Welcome ${user.firstName}!`
-      );
+      // Save user's first name
+      await saveUserName(user.firstName);
+
+      // Navigate to Home Screen
+      router.replace('/home');
 
     } catch (error) {
       Alert.alert(
@@ -82,7 +90,9 @@ export default function LoginScreen() {
           Explore the world with us
         </Text>
 
-        <Text style={styles.heading}>Welcome Back!</Text>
+        <Text style={styles.heading}>
+          Welcome Back!
+        </Text>
 
         <Text style={styles.description}>
           Sign in to continue your journey.
@@ -157,7 +167,9 @@ export default function LoginScreen() {
           {loading ? (
             <ActivityIndicator color={colors.white} />
           ) : (
-            <Text style={styles.buttonText}>Sign In</Text>
+            <Text style={styles.buttonText}>
+              Sign In
+            </Text>
           )}
         </TouchableOpacity>
 
@@ -172,7 +184,9 @@ export default function LoginScreen() {
             onPress={() => router.push('/register')}
             disabled={loading}
           >
-            <Text style={styles.register}>Register</Text>
+            <Text style={styles.register}>
+              Register
+            </Text>
           </TouchableOpacity>
         </View>
 
@@ -310,4 +324,3 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
-demo acc
