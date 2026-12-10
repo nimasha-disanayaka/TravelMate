@@ -1,29 +1,74 @@
+
 import { useState } from 'react';
 import {
-  View,
   Text,
   TextInput,
   TouchableOpacity,
   StyleSheet,
   Alert,
   ScrollView,
+  ActivityIndicator,
+  View,
 } from 'react-native';
+
+import { Feather } from '@expo/vector-icons';
+import { loginUser } from '../../services/authService';
+import { saveToken } from '../../services/storageService';
+import { colors } from '../../theme/colors';
 
 export default function LoginScreen() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
-  const handleLogin = () => {
+  // Login function
+  const handleLogin = async () => {
     if (!username.trim() || !password.trim()) {
       Alert.alert('Error', 'Please fill in all fields.');
       return;
     }
 
-    Alert.alert('TravelMate', 'Login form is working!');
+    setLoading(true);
+
+    try {
+      const user = await loginUser(
+        username.trim(),
+        password
+      );
+
+      await saveToken(user.accessToken);
+
+      Alert.alert(
+        'Login Successful',
+        `Welcome ${user.firstName}!`
+      );
+    } catch (error) {
+      Alert.alert(
+        'Login Failed',
+        error instanceof Error
+          ? error.message
+          : 'Something went wrong'
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView
+      contentContainerStyle={styles.container}
+      keyboardShouldPersistTaps="handled"
+    >
+      {/* App Logo */}
+      <View style={styles.logoContainer}>
+        <Feather
+          name="globe"
+          size={40}
+          color={colors.white}
+        />
+      </View>
+
       <Text style={styles.logo}>TravelMate</Text>
 
       <Text style={styles.subtitle}>
@@ -36,33 +81,79 @@ export default function LoginScreen() {
         Sign in to continue your journey.
       </Text>
 
+      {/* Username */}
       <Text style={styles.label}>Username</Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Enter your username"
-        value={username}
-        onChangeText={setUsername}
-        autoCapitalize="none"
-      />
+      <View style={styles.inputContainer}>
+        <Feather
+          name="user"
+          size={20}
+          color={colors.textSecondary}
+        />
 
+        <TextInput
+          style={styles.input}
+          placeholder="Enter your username"
+          placeholderTextColor={colors.textSecondary}
+          value={username}
+          onChangeText={setUsername}
+          autoCapitalize="none"
+          autoCorrect={false}
+        />
+      </View>
+
+      {/* Password */}
       <Text style={styles.label}>Password</Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Enter your password"
-        value={password}
-        onChangeText={setPassword}
-        secureTextEntry
-      />
+      <View style={styles.inputContainer}>
+        <Feather
+          name="lock"
+          size={20}
+          color={colors.textSecondary}
+        />
 
+        <TextInput
+          style={styles.input}
+          placeholder="Enter your password"
+          placeholderTextColor={colors.textSecondary}
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry={!showPassword}
+          autoCapitalize="none"
+        />
+
+        <TouchableOpacity
+          style={styles.eyeButton}
+          onPress={() => setShowPassword(!showPassword)}
+          accessibilityLabel={
+            showPassword ? 'Hide password' : 'Show password'
+          }
+        >
+          <Feather
+            name={showPassword ? 'eye' : 'eye-off'}
+            size={20}
+            color={colors.textSecondary}
+          />
+        </TouchableOpacity>
+      </View>
+
+      {/* Sign In Button */}
       <TouchableOpacity
-        style={styles.button}
+        style={[
+          styles.button,
+          loading && styles.disabledButton,
+        ]}
         onPress={handleLogin}
+        disabled={loading}
       >
-        <Text style={styles.buttonText}>Sign In</Text>
+        {loading ? (
+          <ActivityIndicator color={colors.white} />
+        ) : (
+          <Text style={styles.buttonText}>Sign In</Text>
+        )}
       </TouchableOpacity>
 
+      {/* Registration */}
       <Text style={styles.footer}>
         Don't have an account?
         <Text style={styles.register}> Register</Text>
@@ -76,65 +167,109 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: 'center',
     padding: 25,
-    backgroundColor: '#F1F7F6',
+    backgroundColor: colors.background,
   },
+
+  logoContainer: {
+    width: 75,
+    height: 75,
+    borderRadius: 22,
+    backgroundColor: colors.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
+    marginBottom: 15,
+  },
+
   logo: {
     fontSize: 36,
     fontWeight: 'bold',
-    color: '#087F79',
+    color: colors.primary,
     textAlign: 'center',
   },
+
   subtitle: {
     fontSize: 15,
-    color: '#64748B',
+    color: colors.textSecondary,
     textAlign: 'center',
     marginTop: 8,
     marginBottom: 45,
   },
+
   heading: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#183B3B',
+    color: colors.text,
   },
+
   description: {
-    color: '#64748B',
+    color: colors.textSecondary,
     marginTop: 8,
     marginBottom: 30,
   },
+
   label: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#183B3B',
+    color: colors.text,
     marginBottom: 8,
   },
-  input: {
-    backgroundColor: '#FFFFFF',
+
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.white,
     borderWidth: 1,
-    borderColor: '#D5E2E0',
+    borderColor: colors.border,
     borderRadius: 12,
-    padding: 15,
+    paddingHorizontal: 15,
     marginBottom: 20,
-    fontSize: 16,
+    minHeight: 55,
   },
+
+  input: {
+    flex: 1,
+    paddingVertical: 15,
+    marginLeft: 10,
+    fontSize: 16,
+    color: colors.text,
+  },
+
+  eyeButton: {
+    minWidth: 48,
+    minHeight: 48,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
   button: {
-    backgroundColor: '#087F79',
+    backgroundColor: colors.primary,
     padding: 16,
     borderRadius: 12,
     alignItems: 'center',
     marginTop: 10,
+    minHeight: 55,
+    justifyContent: 'center',
   },
+
+  disabledButton: {
+    opacity: 0.6,
+  },
+
   buttonText: {
-    color: '#FFFFFF',
+    color: colors.white,
     fontSize: 17,
     fontWeight: 'bold',
   },
+
   footer: {
     textAlign: 'center',
     marginTop: 25,
-    color: '#64748B',
+    color: colors.textSecondary,
   },
+
   register: {
-    color: '#087F79',
+    color: colors.primary,
     fontWeight: 'bold',
   },
 });
