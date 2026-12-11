@@ -19,9 +19,22 @@ import {
 } from '@/features/favourites/favouritesSlice';
 
 import {
+  setMemories,
+} from '@/features/notes/notesSlice';
+
+import {
   saveFavourites,
   loadFavourites,
 } from '@/services/favouritesStorage';
+
+import {
+  saveMemories,
+  loadMemories,
+} from '@/services/notesStorage';
+
+import {
+  deletePhoto,
+} from '@/services/photoService';
 
 export default function RootLayout() {
 
@@ -32,30 +45,47 @@ export default function RootLayout() {
   useEffect(() => {
 
     let active = true;
+
     let unsubscribe: (() => void) | undefined;
 
-    const initializeFavourites = async () => {
+    const initializeApp = async () => {
 
       try {
 
-        // Restore saved favourites
-        const savedIds = await loadFavourites();
+        // Restore saved data
+        const [savedIds, savedMemories] =
+          await Promise.all([
+            loadFavourites(),
+            loadMemories(),
+          ]);
 
         if (!active) return;
 
         store.dispatch(setFavourites(savedIds));
+        store.dispatch(setMemories(savedMemories));
 
         let previousIds =
           store.getState().favourites.countryIds;
 
+        let previousMemories =
+          store.getState().notes.memories;
+
+        let persistedMemories = savedMemories;
+
         let writeQueue = Promise.resolve();
 
-        // Save whenever favourites change
+        // Listen for Redux state changes
         unsubscribe = store.subscribe(() => {
 
-          const currentIds =
-            store.getState().favourites.countryIds;
+          const state = store.getState();
 
+          const currentIds =
+            state.favourites.countryIds;
+
+          const currentMemories =
+            state.notes.memories;
+
+          // Save favourites
           if (currentIds !== previousIds) {
 
             previousIds = currentIds;
@@ -69,6 +99,71 @@ export default function RootLayout() {
                 );
               });
           }
+
+          // Save memories and clean up old photos
+          if (currentMemories !== previousMemories) {
+
+            previousMemories = currentMemories;
+
+            writeQueue = writeQueue
+              .then(async () => {
+
+                const oldMemories = persistedMemories;
+
+                // Save new data before deleting photos
+                await saveMemories(currentMemories);
+
+                persistedMemories = currentMemories;
+
+                const savedPhotoUris = new Set(
+                  Object.values(currentMemories)
+                    .map(memory => memory.photoUri)
+                );
+
+                const activePhotoUris = new Set(
+                  Object.values(
+                    store.getState().notes.memories
+                  ).map(memory => memory.photoUri)
+                );
+
+                // Remove unused old photos
+                for (
+                  const oldMemory of
+                  Object.values(oldMemories)
+                ) {
+
+                  const oldPhoto = oldMemory.photoUri;
+
+                  if (
+                    oldPhoto &&
+                    !savedPhotoUris.has(oldPhoto) &&
+                    !activePhotoUris.has(oldPhoto)
+                  ) {
+
+                    try {
+
+                      deletePhoto(oldPhoto);
+
+                    } catch (err) {
+
+                      console.error(
+                        'Failed to delete old photo:',
+                        err
+                      );
+
+                    }
+                  }
+                }
+              })
+              .catch((err) => {
+
+                console.error(
+                  'Failed to save memories:',
+                  err
+                );
+
+              });
+          }
         });
 
         setReady(true);
@@ -76,7 +171,7 @@ export default function RootLayout() {
       } catch (err) {
 
         console.error(
-          'Failed to load favourites:',
+          'Failed to restore app data:',
           err
         );
 
@@ -86,7 +181,7 @@ export default function RootLayout() {
       }
     };
 
-    initializeFavourites();
+    initializeApp();
 
     return () => {
       active = false;
@@ -95,31 +190,37 @@ export default function RootLayout() {
 
   }, [attempt]);
 
+  // Error screen
   if (error) {
+
     return (
       <View style={styles.container}>
 
         <Text style={styles.text}>
-          Unable to restore favourites.
+          Unable to restore saved data.
         </Text>
 
         <TouchableOpacity
           style={styles.retryButton}
           onPress={() => {
             setError(false);
-            setAttempt((value) => value + 1);
+            setAttempt(value => value + 1);
           }}
         >
+
           <Text style={styles.retryText}>
             Retry
           </Text>
+
         </TouchableOpacity>
 
       </View>
     );
   }
 
+  // Loading screen
   if (!ready) {
+
     return (
       <View style={styles.container}>
 
@@ -136,6 +237,7 @@ export default function RootLayout() {
     );
   }
 
+  // Main application
   return (
     <Provider store={store}>
 

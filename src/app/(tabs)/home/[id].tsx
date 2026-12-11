@@ -16,9 +16,7 @@ import {
   useRouter,
 } from 'expo-router';
 
-import {
-  SafeAreaView,
-} from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { colors } from '@/theme/colors';
 
@@ -35,6 +33,11 @@ import {
   toggleFavourite,
 } from '@/features/favourites/favouritesSlice';
 
+import CountryNotes from '@/features/notes/CountryNotes';
+
+
+// Information Row Component
+
 interface InfoRowProps {
   icon: React.ComponentProps<typeof Feather>['name'];
   label: string;
@@ -46,18 +49,23 @@ function InfoRow({
   label,
   value,
 }: InfoRowProps) {
+
   return (
+
     <View style={styles.infoRow}>
 
       <View style={styles.iconBox}>
+
         <Feather
           name={icon}
           size={22}
           color={colors.primary}
         />
+
       </View>
 
       <View style={styles.infoText}>
+
         <Text style={styles.label}>
           {label}
         </Text>
@@ -65,63 +73,88 @@ function InfoRow({
         <Text style={styles.value}>
           {value}
         </Text>
+
       </View>
 
     </View>
   );
 }
 
+
+// Country Details Screen
+
 export default function CountryDetailsScreen() {
 
   const router = useRouter();
+
   const dispatch = useAppDispatch();
 
-  const { id } =
-    useLocalSearchParams<{ id: string }>();
+  const { id } = useLocalSearchParams<{
+    id: string;
+  }>();
 
   const countryId =
     typeof id === 'string' ? id : '';
+
+
+  // Fetch country details
 
   const {
     data: country,
     isLoading,
     isError,
     refetch,
-  } = useGetCountryByCodeQuery(
-    countryId,
-    {
-      skip: !countryId,
-    }
-  );
+  } = useGetCountryByCodeQuery(countryId, {
+    skip: !countryId,
+  });
+
+
+  // Check favourite status
 
   const isFavourite = useAppSelector(
-    (state) =>
+    state =>
       state.favourites.countryIds.includes(
         countryId
       )
   );
 
+
+  // Back navigation
+
   const handleBack = () => {
+
     if (router.canGoBack()) {
       router.back();
     } else {
       router.replace('/home');
     }
+
   };
 
+
+  // Add or remove favourite
+
   const handleFavourite = () => {
+
     if (countryId) {
       dispatch(toggleFavourite(countryId));
     }
+
   };
+
+
+  // Format languages
 
   const languages = country?.languages
     ? Object.values(country.languages).join(', ')
     : '';
 
+
+  // Format currencies
+
   const currencies = country?.currencies
     ? Object.values(country.currencies)
-        .map((currency) =>
+        .map(currency =>
           currency.symbol
             ? `${currency.name} (${currency.symbol})`
             : currency.name
@@ -129,22 +162,28 @@ export default function CountryDetailsScreen() {
         .join(', ')
     : '';
 
+
   return (
+
     <SafeAreaView style={styles.container}>
 
       {/* Header */}
+
       <View style={styles.header}>
 
         <TouchableOpacity
           style={styles.headerButton}
           onPress={handleBack}
           accessibilityLabel="Go back"
+          accessibilityRole="button"
         >
+
           <Feather
             name="arrow-left"
             size={25}
             color={colors.primary}
           />
+
         </TouchableOpacity>
 
         <Text style={styles.headerTitle}>
@@ -155,6 +194,7 @@ export default function CountryDetailsScreen() {
           style={styles.headerButton}
           onPress={handleFavourite}
           disabled={!country}
+          accessibilityRole="button"
           accessibilityLabel={
             isFavourite
               ? 'Remove from favourites'
@@ -165,6 +205,7 @@ export default function CountryDetailsScreen() {
             disabled: !country,
           }}
         >
+
           <Feather
             name="heart"
             size={25}
@@ -174,12 +215,16 @@ export default function CountryDetailsScreen() {
                 : colors.textSecondary
             }
           />
+
         </TouchableOpacity>
 
       </View>
 
-      {/* Loading state */}
+
+      {/* Loading State */}
+
       {isLoading ? (
+
         <View style={styles.center}>
 
           <ActivityIndicator
@@ -192,9 +237,12 @@ export default function CountryDetailsScreen() {
           </Text>
 
         </View>
+
+
+      /* Error State */
+
       ) : isError ? (
 
-        /* Error state */
         <View style={styles.center}>
 
           <Feather
@@ -210,18 +258,24 @@ export default function CountryDetailsScreen() {
           <TouchableOpacity
             style={styles.retryButton}
             onPress={() => refetch()}
+            accessibilityRole="button"
           >
+
             <Text style={styles.buttonText}>
               Retry
             </Text>
+
           </TouchableOpacity>
 
         </View>
 
+
+      /* Empty State */
+
       ) : !country ? (
 
-        /* Empty state */
         <View style={styles.center}>
+
           <Feather
             name="globe"
             size={50}
@@ -231,19 +285,26 @@ export default function CountryDetailsScreen() {
           <Text style={styles.statusText}>
             Country not found.
           </Text>
+
         </View>
+
+
+      /* Country Details */
 
       ) : (
 
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
         >
 
-          {/* Country flag */}
+          {/* Country Flag */}
+
           <View style={styles.flagContainer}>
 
             {country.flags?.png ? (
+
               <Image
                 source={{
                   uri: country.flags.png,
@@ -254,15 +315,21 @@ export default function CountryDetailsScreen() {
                   `${country.name.common} flag`
                 }
               />
+
             ) : (
+
               <Feather
                 name="globe"
                 size={80}
                 color={colors.primary}
               />
+
             )}
 
           </View>
+
+
+          {/* Country Name */}
 
           <Text style={styles.countryName}>
             {country.name.common}
@@ -272,9 +339,13 @@ export default function CountryDetailsScreen() {
             {country.name.official}
           </Text>
 
+
+          {/* Country Information */}
+
           <Text style={styles.sectionTitle}>
             Country Information
           </Text>
+
 
           <InfoRow
             icon="map-pin"
@@ -289,7 +360,8 @@ export default function CountryDetailsScreen() {
             icon="globe"
             label="Region"
             value={
-              country.region || 'Not available'
+              country.region ||
+              'Not available'
             }
           />
 
@@ -297,7 +369,8 @@ export default function CountryDetailsScreen() {
             icon="map"
             label="Subregion"
             value={
-              country.subregion || 'Not available'
+              country.subregion ||
+              'Not available'
             }
           />
 
@@ -325,7 +398,8 @@ export default function CountryDetailsScreen() {
             icon="message-circle"
             label="Languages"
             value={
-              languages || 'Not available'
+              languages ||
+              'Not available'
             }
           />
 
@@ -333,16 +407,18 @@ export default function CountryDetailsScreen() {
             icon="credit-card"
             label="Currencies"
             value={
-              currencies || 'Not available'
+              currencies ||
+              'Not available'
             }
           />
 
-          {/* Favourite button */}
+
+          {/* Favourite Button */}
+
           <TouchableOpacity
             style={[
               styles.favouriteButton,
-              isFavourite &&
-                styles.removeButton,
+              isFavourite && styles.removeButton,
             ]}
             onPress={handleFavourite}
             accessibilityRole="button"
@@ -355,19 +431,37 @@ export default function CountryDetailsScreen() {
             />
 
             <Text style={styles.buttonText}>
+
               {isFavourite
                 ? 'Remove from Favourites'
                 : 'Add to Favourites'}
+
             </Text>
 
           </TouchableOpacity>
 
+
+          {/* Personal Notes and Photos */}
+
+          {isFavourite && (
+
+            <CountryNotes
+              key={countryId}
+              countryId={countryId}
+            />
+
+          )}
+
         </ScrollView>
+
       )}
 
     </SafeAreaView>
   );
 }
+
+
+// Styles
 
 const styles = StyleSheet.create({
 
@@ -389,8 +483,8 @@ const styles = StyleSheet.create({
     height: 48,
     backgroundColor: colors.white,
     borderRadius: 12,
-    alignItems: 'center',
     justifyContent: 'center',
+    alignItems: 'center',
   },
 
   headerTitle: {
@@ -457,8 +551,8 @@ const styles = StyleSheet.create({
     height: 45,
     backgroundColor: colors.background,
     borderRadius: 10,
-    alignItems: 'center',
     justifyContent: 'center',
+    alignItems: 'center',
   },
 
   infoText: {
@@ -502,8 +596,8 @@ const styles = StyleSheet.create({
 
   center: {
     flex: 1,
-    alignItems: 'center',
     justifyContent: 'center',
+    alignItems: 'center',
     padding: 20,
   },
 
