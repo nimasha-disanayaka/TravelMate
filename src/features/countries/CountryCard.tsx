@@ -8,18 +8,19 @@ import {
 } from 'react-native';
 
 import { Feather } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 
-import { colors } from '../../theme/colors';
-import type { Country } from '../../types/country';
+import { colors } from '@/theme/colors';
+import type { Country } from '@/types/country';
 
 import {
   useAppDispatch,
   useAppSelector,
-} from '../../store/hooks';
+} from '@/store/hooks';
 
 import {
   toggleFavourite,
-} from '../favourites/favouritesSlice';
+} from '@/features/favourites/favouritesSlice';
 
 interface Props {
   country: Country;
@@ -29,6 +30,7 @@ export default function CountryCard({
   country,
 }: Props) {
 
+  const router = useRouter();
   const dispatch = useAppDispatch();
 
   const isFavourite = useAppSelector(
@@ -38,46 +40,63 @@ export default function CountryCard({
       )
   );
 
+  const openDetails = () => {
+    router.push({
+      pathname: '/home/[id]',
+      params: {
+        id: country.cca3,
+      },
+    });
+  };
+
   return (
     <View style={styles.card}>
 
-      {/* Country flag */}
-      {country.flags?.png ? (
-        <Image
-          source={{ uri: country.flags.png }}
-          style={styles.flag}
-          resizeMode="contain"
-          accessibilityLabel={`${country.name.common} flag`}
-        />
-      ) : (
-        <View style={styles.flagPlaceholder}>
-          <Feather
-            name="globe"
-            size={30}
-            color={colors.primary}
+      <TouchableOpacity
+        style={styles.cardContent}
+        onPress={openDetails}
+        accessibilityRole="button"
+        accessibilityLabel={
+          `View ${country.name.common} details`
+        }
+      >
+
+        {country.flags?.png ? (
+          <Image
+            source={{ uri: country.flags.png }}
+            style={styles.flag}
+            resizeMode="contain"
+            accessibilityLabel={
+              `${country.name.common} flag`
+            }
           />
+        ) : (
+          <View style={styles.flagPlaceholder}>
+            <Feather
+              name="globe"
+              size={30}
+              color={colors.primary}
+            />
+          </View>
+        )}
+
+        <View style={styles.info}>
+          <Text style={styles.name}>
+            {country.name.common}
+          </Text>
+
+          <Text style={styles.description}>
+            {country.region}
+          </Text>
+
+          <Text style={styles.description}>
+            {country.capital?.join(', ') ||
+              'No capital'}
+          </Text>
         </View>
-      )}
 
-      {/* Country information */}
-      <View style={styles.info}>
+      </TouchableOpacity>
 
-        <Text style={styles.name}>
-          {country.name.common}
-        </Text>
-
-        <Text style={styles.description}>
-          {country.region}
-        </Text>
-
-        <Text style={styles.description}>
-          {country.capital?.join(', ') ||
-            'No capital'}
-        </Text>
-
-      </View>
-
-      {/* Favourite button */}
       <TouchableOpacity
         style={styles.heartButton}
         onPress={() =>
@@ -85,12 +104,12 @@ export default function CountryCard({
             toggleFavourite(country.cca3)
           )
         }
+        accessibilityRole="button"
         accessibilityLabel={
           isFavourite
             ? 'Remove from favourites'
             : 'Add to favourites'
         }
-        accessibilityRole="button"
         accessibilityState={{
           selected: isFavourite,
         }}
@@ -121,6 +140,13 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     borderWidth: 1,
     borderColor: colors.border,
+  },
+
+  cardContent: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 60,
   },
 
   flag: {

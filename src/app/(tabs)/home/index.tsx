@@ -16,19 +16,18 @@ import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { colors } from '../../theme/colors';
+import { colors } from '@/theme/colors';
 
 import {
   getUserName,
   clearSession,
-} from '../../services/storageService';
+} from '@/services/storageService';
 
 import {
   useGetCountriesQuery,
-} from '../../services/countriesApi';
+} from '@/services/countriesApi';
 
-import CountryCard from
-  '../../features/countries/CountryCard';
+import CountryCard from '@/features/countries/CountryCard';
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -36,7 +35,6 @@ export default function HomeScreen() {
   const [name, setName] = useState('');
   const [search, setSearch] = useState('');
 
-  // Get countries from REST Countries API
   const {
     data: countries = [],
     isLoading,
@@ -45,18 +43,14 @@ export default function HomeScreen() {
     refetch,
   } = useGetCountriesQuery();
 
-  // Get saved user name
   useEffect(() => {
     getUserName()
-      .then((savedName) => {
-        setName(savedName || 'Traveller');
-      })
-      .catch(() => {
-        setName('Traveller');
-      });
+      .then((savedName) =>
+        setName(savedName || 'Traveller')
+      )
+      .catch(() => setName('Traveller'));
   }, []);
 
-  // Search countries
   const searchText = search.trim().toLowerCase();
 
   const filteredCountries = countries.filter(
@@ -72,7 +66,6 @@ export default function HomeScreen() {
       )
   );
 
-  // Logout
   const handleLogout = () => {
     Alert.alert(
       'Logout',
@@ -104,7 +97,6 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.container}>
 
-      {/* Header */}
       <View style={styles.header}>
         <View style={styles.headerText}>
           <Text style={styles.title}>
@@ -129,7 +121,6 @@ export default function HomeScreen() {
         </TouchableOpacity>
       </View>
 
-      {/* Explore heading */}
       <Text style={styles.heading}>
         Explore the World
       </Text>
@@ -138,7 +129,6 @@ export default function HomeScreen() {
         Discover your next destination.
       </Text>
 
-      {/* Search Bar */}
       <View style={styles.searchContainer}>
         <Feather
           name="search"
@@ -170,7 +160,6 @@ export default function HomeScreen() {
         )}
       </View>
 
-      {/* Loading State */}
       {isLoading ? (
         <View style={styles.center}>
           <ActivityIndicator
@@ -182,8 +171,6 @@ export default function HomeScreen() {
             Loading countries...
           </Text>
         </View>
-
-      /* Error State */
       ) : isError ? (
         <View style={styles.center}>
           <Feather
@@ -205,14 +192,12 @@ export default function HomeScreen() {
             </Text>
           </TouchableOpacity>
         </View>
-
       ) : (
         <>
           <Text style={styles.resultCount}>
             {filteredCountries.length} countries found
           </Text>
 
-          {/* Countries List */}
           <FlatList
             data={filteredCountries}
             keyExtractor={(item) => item.cca3}
@@ -240,7 +225,6 @@ export default function HomeScreen() {
           />
         </>
       )}
-
     </SafeAreaView>
   );
 }
@@ -321,8 +305,8 @@ const styles = StyleSheet.create({
   clearButton: {
     width: 48,
     height: 48,
-    alignItems: 'center',
     justifyContent: 'center',
+    alignItems: 'center',
   },
 
   resultCount: {
