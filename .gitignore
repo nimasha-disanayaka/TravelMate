@@ -41,3 +41,7 @@ example
 # generated native folders
 /ios
 /android
+# API credentials
+.env
+.env.*
+!.env.example
