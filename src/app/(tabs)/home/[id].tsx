@@ -1,3 +1,5 @@
+import { spacing, radius, sizes } from '@/theme/spacing';
+import { typography } from '@/theme/typography';
 
 import {
   View,
@@ -389,7 +391,7 @@ export default function CountryDetailsScreen() {
             label="Area"
             value={
               country.area
-                ? `${country.area.toLocaleString()} km²`
+                ? `${country.area.toLocaleString()} kmÃƒâ€šÃ‚Â²`
                 : 'Not available'
             }
           />
@@ -474,35 +476,35 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingVertical: 10,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.small,
   },
 
   headerButton: {
     width: 48,
     height: 48,
     backgroundColor: colors.white,
-    borderRadius: 12,
+    borderRadius: radius.lg,
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   headerTitle: {
-    fontSize: 19,
-    fontWeight: 'bold',
+    fontSize: typography.fontSize.header,
+    fontWeight: typography.fontWeight.bold,
     color: colors.text,
   },
 
   content: {
-    padding: 20,
-    paddingBottom: 30,
+    padding: spacing.xl,
+    paddingBottom: spacing.spacious,
   },
 
   flagContainer: {
     height: 200,
     backgroundColor: colors.white,
-    borderRadius: 16,
-    padding: 12,
+    borderRadius: radius.xl,
+    padding: spacing.md,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
@@ -515,33 +517,33 @@ const styles = StyleSheet.create({
   },
 
   countryName: {
-    fontSize: 30,
-    fontWeight: 'bold',
+    fontSize: typography.fontSize.largeTitle,
+    fontWeight: typography.fontWeight.bold,
     color: colors.text,
-    marginTop: 20,
+    marginTop: spacing.xl,
   },
 
   officialName: {
-    fontSize: 15,
+    fontSize: typography.fontSize.bodyMedium,
     color: colors.textSecondary,
-    marginTop: 6,
+    marginTop: spacing.compact,
   },
 
   sectionTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
+    fontSize: typography.fontSize.heading,
+    fontWeight: typography.fontWeight.bold,
     color: colors.text,
-    marginTop: 25,
-    marginBottom: 15,
+    marginTop: spacing.section,
+    marginBottom: spacing.comfortable,
   },
 
   infoRow: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.white,
-    borderRadius: 12,
-    padding: 14,
-    marginBottom: 12,
+    borderRadius: radius.lg,
+    padding: spacing.medium,
+    marginBottom: spacing.md,
     borderWidth: 1,
     borderColor: colors.border,
   },
@@ -550,38 +552,38 @@ const styles = StyleSheet.create({
     width: 45,
     height: 45,
     backgroundColor: colors.background,
-    borderRadius: 10,
+    borderRadius: radius.md,
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   infoText: {
     flex: 1,
-    marginLeft: 14,
+    marginLeft: spacing.medium,
   },
 
   label: {
-    fontSize: 13,
+    fontSize: typography.fontSize.small,
     color: colors.textSecondary,
-    marginBottom: 5,
+    marginBottom: spacing.tiny,
   },
 
   value: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: typography.fontSize.regular,
+    fontWeight: typography.fontWeight.semiBold,
     color: colors.text,
   },
 
   favouriteButton: {
     flexDirection: 'row',
     backgroundColor: colors.primary,
-    borderRadius: 12,
+    borderRadius: radius.lg,
     minHeight: 52,
-    padding: 14,
+    padding: spacing.medium,
     justifyContent: 'center',
     alignItems: 'center',
-    gap: 10,
-    marginTop: 15,
+    gap: spacing.small,
+    marginTop: spacing.comfortable,
   },
 
   removeButton: {
@@ -590,31 +592,31 @@ const styles = StyleSheet.create({
 
   buttonText: {
     color: colors.white,
-    fontSize: 16,
-    fontWeight: 'bold',
+    fontSize: typography.fontSize.regular,
+    fontWeight: typography.fontWeight.bold,
   },
 
   center: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 20,
+    padding: spacing.xl,
   },
 
   statusText: {
-    fontSize: 16,
+    fontSize: typography.fontSize.regular,
     color: colors.textSecondary,
     textAlign: 'center',
-    marginTop: 15,
+    marginTop: spacing.comfortable,
   },
 
   retryButton: {
     backgroundColor: colors.primary,
-    borderRadius: 10,
-    minHeight: 48,
-    paddingHorizontal: 30,
+    borderRadius: radius.md,
+    minHeight: sizes.touchTarget,
+    paddingHorizontal: spacing.spacious,
     justifyContent: 'center',
-    marginTop: 20,
+    marginTop: spacing.xl,
   },
 
 });

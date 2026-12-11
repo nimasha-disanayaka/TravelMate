@@ -109,7 +109,6 @@ export const countriesApi = createApi({
     prepareHeaders: (headers) => {
       const apiKey = process.env.EXPO_PUBLIC_REST_COUNTRIES_API_KEY;
 
-      console.log("API KEY AVAILABLE:", Boolean(apiKey));
 
       if (apiKey) {
         headers.set("Authorization", `Bearer ${apiKey.trim()}`);
@@ -132,7 +131,6 @@ export const countriesApi = createApi({
 
         // Safety limit to prevent endless requests
         for (let page = 0; page < 20; page++) {
-          console.log("FETCHING COUNTRIES:", { limit, offset });
 
           const response = await fetchWithBQ({
             url: "",
@@ -146,7 +144,6 @@ export const countriesApi = createApi({
 
           // Check API errors
           if (response.error) {
-            console.log("API ERROR:", JSON.stringify(response.error, null, 2));
 
             return {
               error: response.error,
@@ -156,13 +153,11 @@ export const countriesApi = createApi({
           const result = response.data as ApiResponse;
 
           // Debug API response
-          console.log("API RESPONSE:", JSON.stringify(result).slice(0, 1500));
 
           const items = result?.data?.objects;
 
           // Validate response
           if (!Array.isArray(items)) {
-            console.log("INVALID COUNTRIES RESPONSE");
 
             return {
               error: {
@@ -172,7 +167,6 @@ export const countriesApi = createApi({
             };
           }
 
-          console.log("COUNTRIES RECEIVED:", items.length);
 
           countries.push(...items.map(mapCountry));
 
@@ -181,7 +175,6 @@ export const countriesApi = createApi({
               a.name.common.localeCompare(b.name.common),
             );
 
-            console.log("TOTAL COUNTRIES:", countries.length);
 
             return { data: countries };
           }

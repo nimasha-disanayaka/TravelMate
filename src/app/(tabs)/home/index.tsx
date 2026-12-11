@@ -1,3 +1,5 @@
+import { spacing, radius, sizes } from '@/theme/spacing';
+import { typography } from '@/theme/typography';
 
 import { useEffect, useState } from 'react';
 
@@ -233,15 +235,15 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,
-    paddingHorizontal: 20,
+    paddingHorizontal: spacing.xl,
   },
 
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 10,
-    marginBottom: 25,
+    marginTop: spacing.small,
+    marginBottom: spacing.section,
   },
 
   headerText: {
@@ -249,37 +251,37 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontSize: 30,
-    fontWeight: 'bold',
+    fontSize: typography.fontSize.largeTitle,
+    fontWeight: typography.fontWeight.bold,
     color: colors.primary,
   },
 
   subtitle: {
-    fontSize: 15,
+    fontSize: typography.fontSize.bodyMedium,
     color: colors.textSecondary,
-    marginTop: 5,
+    marginTop: spacing.tiny,
   },
 
   logoutButton: {
     width: 48,
     height: 48,
-    borderRadius: 12,
+    borderRadius: radius.lg,
     backgroundColor: colors.white,
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   heading: {
-    fontSize: 25,
-    fontWeight: 'bold',
+    fontSize: typography.fontSize.screenHeading,
+    fontWeight: typography.fontWeight.bold,
     color: colors.text,
   },
 
   description: {
-    fontSize: 14,
+    fontSize: typography.fontSize.body,
     color: colors.textSecondary,
-    marginTop: 6,
-    marginBottom: 18,
+    marginTop: spacing.compact,
+    marginBottom: spacing.large,
   },
 
   searchContainer: {
@@ -288,18 +290,18 @@ const styles = StyleSheet.create({
     backgroundColor: colors.white,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 12,
-    paddingHorizontal: 14,
+    borderRadius: radius.lg,
+    paddingHorizontal: spacing.medium,
     minHeight: 52,
-    marginBottom: 15,
+    marginBottom: spacing.comfortable,
   },
 
   searchInput: {
     flex: 1,
-    marginLeft: 10,
-    fontSize: 16,
+    marginLeft: spacing.small,
+    fontSize: typography.fontSize.regular,
     color: colors.text,
-    paddingVertical: 12,
+    paddingVertical: spacing.md,
   },
 
   clearButton: {
@@ -310,13 +312,13 @@ const styles = StyleSheet.create({
   },
 
   resultCount: {
-    fontSize: 13,
+    fontSize: typography.fontSize.small,
     color: colors.textSecondary,
-    marginBottom: 12,
+    marginBottom: spacing.md,
   },
 
   list: {
-    paddingBottom: 20,
+    paddingBottom: spacing.xl,
   },
 
   center: {
@@ -327,28 +329,28 @@ const styles = StyleSheet.create({
 
   emptyContainer: {
     alignItems: 'center',
-    paddingVertical: 50,
+    paddingVertical: spacing.emptyState,
   },
 
   statusText: {
-    fontSize: 16,
+    fontSize: typography.fontSize.regular,
     color: colors.textSecondary,
-    marginTop: 15,
+    marginTop: spacing.comfortable,
     textAlign: 'center',
   },
 
   retryButton: {
     backgroundColor: colors.primary,
-    paddingHorizontal: 30,
-    minHeight: 48,
+    paddingHorizontal: spacing.spacious,
+    minHeight: sizes.touchTarget,
     justifyContent: 'center',
-    borderRadius: 10,
-    marginTop: 20,
+    borderRadius: radius.md,
+    marginTop: spacing.xl,
   },
 
   retryText: {
     color: colors.white,
-    fontSize: 16,
-    fontWeight: 'bold',
+    fontSize: typography.fontSize.regular,
+    fontWeight: typography.fontWeight.bold,
   },
 });

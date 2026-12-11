@@ -1,3 +1,5 @@
+import { spacing, radius } from '@/theme/spacing';
+import { typography } from '@/theme/typography';
 
 import {
   View,
@@ -135,9 +137,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.white,
-    padding: 14,
-    borderRadius: 14,
-    marginBottom: 12,
+    padding: spacing.medium,
+    borderRadius: radius.card,
+    marginBottom: spacing.md,
     borderWidth: 1,
     borderColor: colors.border,
   },
@@ -152,13 +154,13 @@ const styles = StyleSheet.create({
   flag: {
     width: 85,
     height: 60,
-    borderRadius: 6,
+    borderRadius: radius.sm,
   },
 
   flagPlaceholder: {
     width: 85,
     height: 60,
-    borderRadius: 6,
+    borderRadius: radius.sm,
     backgroundColor: colors.background,
     justifyContent: 'center',
     alignItems: 'center',
@@ -166,20 +168,20 @@ const styles = StyleSheet.create({
 
   info: {
     flex: 1,
-    marginLeft: 14,
+    marginLeft: spacing.medium,
   },
 
   name: {
-    fontSize: 17,
-    fontWeight: 'bold',
+    fontSize: typography.fontSize.cardTitle,
+    fontWeight: typography.fontWeight.bold,
     color: colors.text,
-    marginBottom: 5,
+    marginBottom: spacing.tiny,
   },
 
   description: {
-    fontSize: 13,
+    fontSize: typography.fontSize.small,
     color: colors.textSecondary,
-    marginBottom: 3,
+    marginBottom: spacing.xxs,
   },
 
   heartButton: {

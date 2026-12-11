@@ -1,3 +1,5 @@
+import { spacing, radius, sizes } from '@/theme/spacing';
+import { typography } from '@/theme/typography';
 
 import { useEffect, useState } from 'react';
 import { Stack } from 'expo-router';
@@ -258,29 +260,29 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 20,
+    padding: spacing.xl,
   },
 
   text: {
-    fontSize: 16,
+    fontSize: typography.fontSize.regular,
     color: colors.textSecondary,
-    marginTop: 15,
+    marginTop: spacing.comfortable,
     textAlign: 'center',
   },
 
   retryButton: {
     backgroundColor: colors.primary,
-    minHeight: 48,
-    paddingHorizontal: 30,
-    borderRadius: 10,
+    minHeight: sizes.touchTarget,
+    paddingHorizontal: spacing.spacious,
+    borderRadius: radius.md,
     justifyContent: 'center',
-    marginTop: 20,
+    marginTop: spacing.xl,
   },
 
   retryText: {
     color: colors.white,
-    fontSize: 16,
-    fontWeight: 'bold',
+    fontSize: typography.fontSize.regular,
+    fontWeight: typography.fontWeight.bold,
   },
 
 });

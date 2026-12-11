@@ -1,5 +1,9 @@
 
+import { spacing, radius, sizes } from '@/theme/spacing';
+import { typography } from '@/theme/typography';
+
 import { useState } from 'react';
+
 import {
   View,
   Text,
@@ -9,6 +13,9 @@ import {
   ScrollView,
   Alert,
   ActivityIndicator,
+  KeyboardAvoidingView,
+  Keyboard,
+  Platform,
 } from 'react-native';
 
 import { Feather } from '@expo/vector-icons';
@@ -29,6 +36,7 @@ export default function RegisterScreen() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // Registration function
   const handleRegister = async () => {
     if (
       !firstName.trim() ||
@@ -43,7 +51,10 @@ export default function RegisterScreen() {
     }
 
     if (username.trim().length < 3) {
-      Alert.alert('Error', 'Username must have at least 3 characters.');
+      Alert.alert(
+        'Error',
+        'Username must have at least 3 characters.'
+      );
       return;
     }
 
@@ -53,7 +64,10 @@ export default function RegisterScreen() {
     }
 
     if (password.length < 6) {
-      Alert.alert('Error', 'Password must have at least 6 characters.');
+      Alert.alert(
+        'Error',
+        'Password must have at least 6 characters.'
+      );
       return;
     }
 
@@ -62,6 +76,7 @@ export default function RegisterScreen() {
       return;
     }
 
+    Keyboard.dismiss();
     setLoading(true);
 
     try {
@@ -83,6 +98,7 @@ export default function RegisterScreen() {
           },
         ]
       );
+
     } catch (error) {
       Alert.alert(
         'Registration Failed',
@@ -95,206 +111,291 @@ export default function RegisterScreen() {
     }
   };
 
+  const handleBack = () => {
+    Keyboard.dismiss();
+    router.replace('/');
+  };
+
   return (
     <SafeAreaView style={styles.safeArea}>
-      <ScrollView
-        contentContainerStyle={styles.container}
-        keyboardShouldPersistTaps="handled"
+
+      <KeyboardAvoidingView
+        style={styles.keyboardContainer}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={0}
       >
-        <TouchableOpacity
-          style={styles.backButton}
-          onPress={() => router.replace('/')}
-          accessibilityLabel="Back to login"
+
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={styles.container}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="none"
+          showsVerticalScrollIndicator={true}
         >
-          <Feather
-            name="arrow-left"
-            size={26}
-            color={colors.primary}
-          />
-        </TouchableOpacity>
 
-        <View style={styles.logoContainer}>
-          <Feather
-            name="user-plus"
-            size={32}
-            color={colors.white}
-          />
-        </View>
+          {/* Back Button */}
+          <TouchableOpacity
+            style={styles.backButton}
+            onPress={handleBack}
+            accessibilityLabel="Back to login"
+            accessibilityRole="button"
+          >
+            <Feather
+              name="arrow-left"
+              size={26}
+              color={colors.primary}
+            />
+          </TouchableOpacity>
 
-        <Text style={styles.logo}>TravelMate</Text>
+          {/* App Logo */}
+          <View style={styles.logoContainer}>
+            <Feather
+              name="user-plus"
+              size={32}
+              color={colors.white}
+            />
+          </View>
 
-        <Text style={styles.heading}>Create Account</Text>
-
-        <Text style={styles.subtitle}>
-          Start your journey with TravelMate.
-        </Text>
-
-        <Text style={styles.label}>First Name</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Enter your first name"
-          value={firstName}
-          onChangeText={setFirstName}
-        />
-
-        <Text style={styles.label}>Last Name</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Enter your last name"
-          value={lastName}
-          onChangeText={setLastName}
-        />
-
-        <Text style={styles.label}>Username</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Choose a username"
-          value={username}
-          onChangeText={setUsername}
-          autoCapitalize="none"
-          autoCorrect={false}
-        />
-
-        <Text style={styles.label}>Email</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Enter your email"
-          value={email}
-          onChangeText={setEmail}
-          keyboardType="email-address"
-          autoCapitalize="none"
-        />
-
-        <Text style={styles.label}>Password</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Create a password"
-          value={password}
-          onChangeText={setPassword}
-          secureTextEntry
-          autoCapitalize="none"
-        />
-
-        <Text style={styles.label}>Confirm Password</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Confirm your password"
-          value={confirmPassword}
-          onChangeText={setConfirmPassword}
-          secureTextEntry
-          autoCapitalize="none"
-        />
-
-        <TouchableOpacity
-          style={[
-            styles.button,
-            loading && styles.disabledButton,
-          ]}
-          onPress={handleRegister}
-          disabled={loading}
-        >
-          {loading ? (
-            <ActivityIndicator color={colors.white} />
-          ) : (
-            <Text style={styles.buttonText}>
-              Create Account
-            </Text>
-          )}
-        </TouchableOpacity>
-
-        <View style={styles.footer}>
-          <Text style={styles.footerText}>
-            Already have an account?
+          <Text style={styles.logo}>
+            TravelMate
           </Text>
 
+          <Text style={styles.heading}>
+            Create Account
+          </Text>
+
+          <Text style={styles.subtitle}>
+            Start your journey with TravelMate.
+          </Text>
+
+          {/* First Name */}
+          <Text style={styles.label}>
+            First Name
+          </Text>
+
+          <TextInput
+            style={styles.input}
+            placeholder="Enter your first name"
+            placeholderTextColor={colors.textSecondary}
+            value={firstName}
+            onChangeText={setFirstName}
+            autoCapitalize="words"
+            accessibilityLabel="First name"
+          />
+
+          {/* Last Name */}
+          <Text style={styles.label}>
+            Last Name
+          </Text>
+
+          <TextInput
+            style={styles.input}
+            placeholder="Enter your last name"
+            placeholderTextColor={colors.textSecondary}
+            value={lastName}
+            onChangeText={setLastName}
+            autoCapitalize="words"
+            accessibilityLabel="Last name"
+          />
+
+          {/* Username */}
+          <Text style={styles.label}>
+            Username
+          </Text>
+
+          <TextInput
+            style={styles.input}
+            placeholder="Choose a username"
+            placeholderTextColor={colors.textSecondary}
+            value={username}
+            onChangeText={setUsername}
+            autoCapitalize="none"
+            autoCorrect={false}
+            accessibilityLabel="Username"
+          />
+
+          {/* Email */}
+          <Text style={styles.label}>
+            Email
+          </Text>
+
+          <TextInput
+            style={styles.input}
+            placeholder="Enter your email"
+            placeholderTextColor={colors.textSecondary}
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+            accessibilityLabel="Email"
+          />
+
+          {/* Password */}
+          <Text style={styles.label}>
+            Password
+          </Text>
+
+          <TextInput
+            style={styles.input}
+            placeholder="Create a password"
+            placeholderTextColor={colors.textSecondary}
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry
+            autoCapitalize="none"
+            autoCorrect={false}
+            accessibilityLabel="Password"
+          />
+
+          {/* Confirm Password */}
+          <Text style={styles.label}>
+            Confirm Password
+          </Text>
+
+          <TextInput
+            style={styles.input}
+            placeholder="Confirm your password"
+            placeholderTextColor={colors.textSecondary}
+            value={confirmPassword}
+            onChangeText={setConfirmPassword}
+            secureTextEntry
+            autoCapitalize="none"
+            autoCorrect={false}
+            accessibilityLabel="Confirm password"
+          />
+
+          {/* Create Account Button */}
           <TouchableOpacity
-            style={styles.signInButton}
-            onPress={() => router.replace('/')}
+            style={[
+              styles.button,
+              loading && styles.disabledButton,
+            ]}
+            onPress={handleRegister}
+            disabled={loading}
+            accessibilityRole="button"
           >
-            <Text style={styles.signIn}>Sign In</Text>
+            {loading ? (
+              <ActivityIndicator color={colors.white} />
+            ) : (
+              <Text style={styles.buttonText}>
+                Create Account
+              </Text>
+            )}
           </TouchableOpacity>
-        </View>
-      </ScrollView>
+
+          {/* Login Navigation */}
+          <View style={styles.footer}>
+
+            <Text style={styles.footerText}>
+              Already have an account?
+            </Text>
+
+            <TouchableOpacity
+              style={styles.signInButton}
+              onPress={handleBack}
+              accessibilityRole="button"
+            >
+              <Text style={styles.signIn}>
+                Sign In
+              </Text>
+            </TouchableOpacity>
+
+          </View>
+
+        </ScrollView>
+
+      </KeyboardAvoidingView>
+
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,
   },
 
+  keyboardContainer: {
+    flex: 1,
+  },
+
+  scrollView: {
+    flex: 1,
+  },
+
   container: {
     flexGrow: 1,
-    padding: 25,
+    padding: spacing.section,
     backgroundColor: colors.background,
   },
 
   backButton: {
-    width: 48,
-    height: 48,
+    width: sizes.touchTarget,
+    height: sizes.touchTarget,
     justifyContent: 'center',
   },
 
   logoContainer: {
     width: 65,
     height: 65,
-    borderRadius: 20,
+    borderRadius: radius.large,
     backgroundColor: colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
     alignSelf: 'center',
-    marginBottom: 12,
+    marginBottom: spacing.md,
   },
 
   logo: {
-    fontSize: 28,
-    fontWeight: 'bold',
+    fontSize: typography.fontSize.screenTitle,
+    fontWeight: typography.fontWeight.bold,
     color: colors.primary,
     textAlign: 'center',
-    marginBottom: 25,
+    marginBottom: spacing.section,
   },
 
   heading: {
-    fontSize: 28,
-    fontWeight: 'bold',
+    fontSize: typography.fontSize.screenTitle,
+    fontWeight: typography.fontWeight.bold,
     color: colors.text,
   },
 
   subtitle: {
-    fontSize: 15,
+    fontSize: typography.fontSize.bodyMedium,
     color: colors.textSecondary,
-    marginTop: 8,
-    marginBottom: 25,
+    marginTop: spacing.sm,
+    marginBottom: spacing.section,
   },
 
   label: {
-    fontSize: 15,
-    fontWeight: '600',
+    fontSize: typography.fontSize.bodyMedium,
+    fontWeight: typography.fontWeight.semiBold,
     color: colors.text,
-    marginBottom: 8,
+    marginBottom: spacing.sm,
   },
 
   input: {
     backgroundColor: colors.white,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 12,
-    padding: 15,
-    marginBottom: 16,
-    fontSize: 16,
+    borderRadius: radius.lg,
+    padding: spacing.comfortable,
+    marginBottom: spacing.lg,
+    fontSize: typography.fontSize.regular,
     color: colors.text,
     minHeight: 52,
   },
 
   button: {
     backgroundColor: colors.primary,
-    borderRadius: 12,
+    borderRadius: radius.lg,
     minHeight: 55,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 10,
+    marginTop: spacing.small,
   },
 
   disabledButton: {
@@ -303,8 +404,8 @@ const styles = StyleSheet.create({
 
   buttonText: {
     color: colors.white,
-    fontSize: 17,
-    fontWeight: 'bold',
+    fontSize: typography.fontSize.cardTitle,
+    fontWeight: typography.fontWeight.bold,
   },
 
   footer: {
@@ -312,7 +413,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 15,
+    marginTop: spacing.comfortable,
   },
 
   footerText: {
@@ -320,14 +421,15 @@ const styles = StyleSheet.create({
   },
 
   signInButton: {
-    minHeight: 48,
-    minWidth: 48,
-    paddingHorizontal: 8,
+    minHeight: sizes.touchTarget,
+    minWidth: sizes.touchTarget,
+    paddingHorizontal: spacing.sm,
     justifyContent: 'center',
   },
 
   signIn: {
     color: colors.primary,
-    fontWeight: 'bold',
+    fontWeight: typography.fontWeight.bold,
   },
+
 });

@@ -1,3 +1,5 @@
+import { spacing, radius, sizes } from '@/theme/spacing';
+import { typography } from '@/theme/typography';
 import { useState } from "react";
 
 import {
@@ -243,27 +245,27 @@ export default function CountryNotes({ countryId }: Props) {
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: 30,
+    marginTop: spacing.spacious,
   },
 
   heading: {
-    fontSize: 23,
-    fontWeight: "bold",
+    fontSize: typography.fontSize.sectionTitle,
+    fontWeight: typography.fontWeight.bold,
     color: colors.text,
   },
 
   subtitle: {
-    fontSize: 14,
+    fontSize: typography.fontSize.body,
     color: colors.textSecondary,
-    marginTop: 6,
-    marginBottom: 18,
+    marginTop: spacing.compact,
+    marginBottom: spacing.large,
   },
 
   card: {
     backgroundColor: colors.white,
-    borderRadius: 14,
-    padding: 16,
-    marginBottom: 16,
+    borderRadius: radius.card,
+    padding: spacing.lg,
+    marginBottom: spacing.lg,
     borderWidth: 1,
     borderColor: colors.border,
   },
@@ -271,13 +273,13 @@ const styles = StyleSheet.create({
   cardHeader: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
-    marginBottom: 16,
+    gap: spacing.small,
+    marginBottom: spacing.lg,
   },
 
   cardTitle: {
-    fontSize: 18,
-    fontWeight: "bold",
+    fontSize: typography.fontSize.subtitle,
+    fontWeight: typography.fontWeight.bold,
     color: colors.text,
   },
 
@@ -286,63 +288,63 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 10,
-    padding: 12,
-    fontSize: 16,
+    borderRadius: radius.md,
+    padding: spacing.md,
+    fontSize: typography.fontSize.regular,
     color: colors.text,
   },
 
   characterCount: {
-    fontSize: 12,
+    fontSize: typography.fontSize.caption,
     color: colors.textSecondary,
     textAlign: "right",
-    marginTop: 6,
-    marginBottom: 12,
+    marginTop: spacing.compact,
+    marginBottom: spacing.md,
   },
 
   primaryButton: {
     backgroundColor: colors.primary,
-    minHeight: 48,
-    borderRadius: 10,
+    minHeight: sizes.touchTarget,
+    borderRadius: radius.md,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 8,
-    padding: 12,
+    gap: spacing.sm,
+    padding: spacing.md,
   },
 
   buttonText: {
     color: colors.white,
-    fontSize: 16,
-    fontWeight: "bold",
+    fontSize: typography.fontSize.regular,
+    fontWeight: typography.fontWeight.bold,
   },
 
   removeButton: {
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
-    minHeight: 48,
-    gap: 8,
-    marginTop: 8,
+    minHeight: sizes.touchTarget,
+    gap: spacing.sm,
+    marginTop: spacing.sm,
   },
 
   removeText: {
     color: colors.error,
-    fontSize: 14,
-    fontWeight: "600",
+    fontSize: typography.fontSize.body,
+    fontWeight: typography.fontWeight.semiBold,
   },
 
   photo: {
     width: "100%",
     height: 220,
-    borderRadius: 12,
+    borderRadius: radius.lg,
     backgroundColor: colors.background,
   },
 
   photoPlaceholder: {
     height: 180,
     backgroundColor: colors.background,
-    borderRadius: 12,
+    borderRadius: radius.lg,
     justifyContent: "center",
     alignItems: "center",
     borderWidth: 1,
@@ -352,14 +354,14 @@ const styles = StyleSheet.create({
 
   placeholderText: {
     color: colors.textSecondary,
-    fontSize: 14,
-    marginTop: 12,
+    fontSize: typography.fontSize.body,
+    marginTop: spacing.md,
   },
 
   photoButtons: {
     flexDirection: "row",
-    gap: 12,
-    marginTop: 16,
+    gap: spacing.md,
+    marginTop: spacing.lg,
   },
 
   outlineButton: {
@@ -367,20 +369,20 @@ const styles = StyleSheet.create({
     minHeight: 70,
     borderWidth: 1,
     borderColor: colors.primary,
-    borderRadius: 10,
+    borderRadius: radius.md,
     alignItems: "center",
     justifyContent: "center",
-    padding: 10,
-    gap: 6,
+    padding: spacing.small,
+    gap: spacing.compact,
   },
 
   outlineText: {
     color: colors.primary,
-    fontSize: 14,
-    fontWeight: "600",
+    fontSize: typography.fontSize.body,
+    fontWeight: typography.fontWeight.semiBold,
   },
 
   loader: {
-    marginVertical: 20,
+    marginVertical: spacing.xl,
   },
 });

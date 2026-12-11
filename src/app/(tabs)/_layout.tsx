@@ -1,3 +1,4 @@
+import { typography } from '@/theme/typography';
 
 import { useEffect, useState } from 'react';
 import { Tabs, Redirect } from 'expo-router';
@@ -60,8 +61,8 @@ export default function TabLayout() {
         },
 
         tabBarLabelStyle: {
-          fontSize: 12,
-          fontWeight: '600',
+          fontSize: typography.fontSize.caption,
+          fontWeight: typography.fontWeight.semiBold,
         },
       }}
     >

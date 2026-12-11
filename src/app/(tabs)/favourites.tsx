@@ -1,3 +1,5 @@
+import { spacing, radius, sizes } from '@/theme/spacing';
+import { typography } from '@/theme/typography';
 
 import {
   View,
@@ -142,83 +144,83 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,
-    paddingHorizontal: 20,
+    paddingHorizontal: spacing.xl,
   },
 
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 15,
+    marginTop: spacing.comfortable,
   },
 
   title: {
-    fontSize: 28,
-    fontWeight: 'bold',
+    fontSize: typography.fontSize.screenTitle,
+    fontWeight: typography.fontWeight.bold,
     color: colors.primary,
   },
 
   subtitle: {
-    fontSize: 14,
+    fontSize: typography.fontSize.body,
     color: colors.textSecondary,
-    marginTop: 8,
-    marginBottom: 25,
+    marginTop: spacing.sm,
+    marginBottom: spacing.section,
   },
 
   count: {
-    fontSize: 14,
+    fontSize: typography.fontSize.body,
     color: colors.textSecondary,
-    marginBottom: 15,
+    marginBottom: spacing.comfortable,
   },
 
   list: {
-    paddingBottom: 20,
+    paddingBottom: spacing.xl,
   },
 
   center: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 20,
+    padding: spacing.xl,
   },
 
   emptyIcon: {
     width: 110,
     height: 110,
-    borderRadius: 55,
+    borderRadius: radius.circle,
     backgroundColor: colors.white,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: spacing.xl,
   },
 
   emptyTitle: {
-    fontSize: 22,
-    fontWeight: 'bold',
+    fontSize: typography.fontSize.sectionHeading,
+    fontWeight: typography.fontWeight.bold,
     color: colors.text,
   },
 
   statusText: {
-    fontSize: 15,
+    fontSize: typography.fontSize.bodyMedium,
     color: colors.textSecondary,
     textAlign: 'center',
-    marginTop: 12,
+    marginTop: spacing.md,
     lineHeight: 23,
   },
 
   retryButton: {
     backgroundColor: colors.primary,
-    minHeight: 48,
-    paddingHorizontal: 30,
+    minHeight: sizes.touchTarget,
+    paddingHorizontal: spacing.spacious,
     justifyContent: 'center',
-    borderRadius: 10,
-    marginTop: 20,
+    borderRadius: radius.md,
+    marginTop: spacing.xl,
   },
 
   retryText: {
     color: colors.white,
-    fontSize: 16,
-    fontWeight: 'bold',
+    fontSize: typography.fontSize.regular,
+    fontWeight: typography.fontWeight.bold,
   },
 
 });

@@ -1,5 +1,9 @@
 
+import { spacing, radius, sizes } from '@/theme/spacing';
+import { typography } from '@/theme/typography';
+
 import { useState } from 'react';
+
 import {
   Text,
   TextInput,
@@ -9,6 +13,9 @@ import {
   ScrollView,
   ActivityIndicator,
   View,
+  KeyboardAvoidingView,
+  Keyboard,
+  Platform,
 } from 'react-native';
 
 import { Feather } from '@expo/vector-icons';
@@ -39,22 +46,18 @@ export default function LoginScreen() {
       return;
     }
 
+    Keyboard.dismiss();
     setLoading(true);
 
     try {
-      // Call DummyJSON API
       const user = await loginUser(
         username.trim(),
         password
       );
 
-      // Save authentication token
       await saveToken(user.accessToken);
-
-      // Save user's first name
       await saveUserName(user.firstName);
 
-      // Navigate to Home Screen
       router.replace('/home');
 
     } catch (error) {
@@ -71,186 +74,225 @@ export default function LoginScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <ScrollView
-        contentContainerStyle={styles.container}
-        keyboardShouldPersistTaps="handled"
+
+      <KeyboardAvoidingView
+        style={styles.keyboardContainer}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={0}
       >
-        {/* App Logo */}
-        <View style={styles.logoContainer}>
-          <Feather
-            name="globe"
-            size={40}
-            color={colors.white}
-          />
-        </View>
 
-        <Text style={styles.logo}>TravelMate</Text>
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={styles.container}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="none"
+          showsVerticalScrollIndicator={true}
+        >
 
-        <Text style={styles.subtitle}>
-          Explore the world with us
-        </Text>
-
-        <Text style={styles.heading}>
-          Welcome Back!
-        </Text>
-
-        <Text style={styles.description}>
-          Sign in to continue your journey.
-        </Text>
-
-        {/* Username */}
-        <Text style={styles.label}>Username</Text>
-
-        <View style={styles.inputContainer}>
-          <Feather
-            name="user"
-            size={20}
-            color={colors.textSecondary}
-          />
-
-          <TextInput
-            style={styles.input}
-            placeholder="Enter your username"
-            placeholderTextColor={colors.textSecondary}
-            value={username}
-            onChangeText={setUsername}
-            autoCapitalize="none"
-            autoCorrect={false}
-          />
-        </View>
-
-        {/* Password */}
-        <Text style={styles.label}>Password</Text>
-
-        <View style={styles.inputContainer}>
-          <Feather
-            name="lock"
-            size={20}
-            color={colors.textSecondary}
-          />
-
-          <TextInput
-            style={styles.input}
-            placeholder="Enter your password"
-            placeholderTextColor={colors.textSecondary}
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry={!showPassword}
-            autoCapitalize="none"
-            autoCorrect={false}
-          />
-
-          <TouchableOpacity
-            style={styles.eyeButton}
-            onPress={() => setShowPassword(!showPassword)}
-            accessibilityLabel={
-              showPassword ? 'Hide password' : 'Show password'
-            }
-          >
+          {/* App Logo */}
+          <View style={styles.logoContainer}>
             <Feather
-              name={showPassword ? 'eye' : 'eye-off'}
+              name="globe"
+              size={40}
+              color={colors.white}
+            />
+          </View>
+
+          <Text style={styles.logo}>
+            TravelMate
+          </Text>
+
+          <Text style={styles.subtitle}>
+            Explore the world with us
+          </Text>
+
+          <Text style={styles.heading}>
+            Welcome Back!
+          </Text>
+
+          <Text style={styles.description}>
+            Sign in to continue your journey.
+          </Text>
+
+          {/* Username */}
+          <Text style={styles.label}>
+            Username
+          </Text>
+
+          <View style={styles.inputContainer}>
+            <Feather
+              name="user"
               size={20}
               color={colors.textSecondary}
             />
-          </TouchableOpacity>
-        </View>
 
-        {/* Sign In Button */}
-        <TouchableOpacity
-          style={[
-            styles.button,
-            loading && styles.disabledButton,
-          ]}
-          onPress={handleLogin}
-          disabled={loading}
-        >
-          {loading ? (
-            <ActivityIndicator color={colors.white} />
-          ) : (
-            <Text style={styles.buttonText}>
-              Sign In
-            </Text>
-          )}
-        </TouchableOpacity>
+            <TextInput
+              style={styles.input}
+              placeholder="Enter your username"
+              placeholderTextColor={colors.textSecondary}
+              value={username}
+              onChangeText={setUsername}
+              autoCapitalize="none"
+              autoCorrect={false}
+              accessibilityLabel="Username"
+            />
+          </View>
 
-        {/* Registration Navigation */}
-        <View style={styles.footer}>
-          <Text style={styles.footerText}>
-            Don't have an account?
+          {/* Password */}
+          <Text style={styles.label}>
+            Password
           </Text>
 
-          <TouchableOpacity
-            style={styles.registerButton}
-            onPress={() => router.push('/register')}
-            disabled={loading}
-          >
-            <Text style={styles.register}>
-              Register
-            </Text>
-          </TouchableOpacity>
-        </View>
+          <View style={styles.inputContainer}>
+            <Feather
+              name="lock"
+              size={20}
+              color={colors.textSecondary}
+            />
 
-      </ScrollView>
+            <TextInput
+              style={styles.input}
+              placeholder="Enter your password"
+              placeholderTextColor={colors.textSecondary}
+              value={password}
+              onChangeText={setPassword}
+              secureTextEntry={!showPassword}
+              autoCapitalize="none"
+              autoCorrect={false}
+              accessibilityLabel="Password"
+            />
+
+            <TouchableOpacity
+              style={styles.eyeButton}
+              onPress={() => setShowPassword(!showPassword)}
+              accessibilityRole="button"
+              accessibilityLabel={
+                showPassword
+                  ? 'Hide password'
+                  : 'Show password'
+              }
+            >
+              <Feather
+                name={showPassword ? 'eye-off' : 'eye'}
+                size={20}
+                color={colors.textSecondary}
+              />
+            </TouchableOpacity>
+          </View>
+
+          {/* Sign In Button */}
+          <TouchableOpacity
+            style={[
+              styles.button,
+              loading && styles.disabledButton,
+            ]}
+            onPress={handleLogin}
+            disabled={loading}
+            accessibilityRole="button"
+          >
+            {loading ? (
+              <ActivityIndicator color={colors.white} />
+            ) : (
+              <Text style={styles.buttonText}>
+                Sign In
+              </Text>
+            )}
+          </TouchableOpacity>
+
+          {/* Registration Navigation */}
+          <View style={styles.footer}>
+            <Text style={styles.footerText}>
+              Don't have an account?
+            </Text>
+
+            <TouchableOpacity
+              style={styles.registerButton}
+              onPress={() => {
+                Keyboard.dismiss();
+                router.push('/register');
+              }}
+              disabled={loading}
+              accessibilityRole="button"
+            >
+              <Text style={styles.register}>
+                Register
+              </Text>
+            </TouchableOpacity>
+          </View>
+
+        </ScrollView>
+
+      </KeyboardAvoidingView>
+
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,
   },
 
+  keyboardContainer: {
+    flex: 1,
+  },
+
+  scrollView: {
+    flex: 1,
+  },
+
   container: {
     flexGrow: 1,
     justifyContent: 'center',
-    padding: 25,
+    padding: spacing.section,
     backgroundColor: colors.background,
   },
 
   logoContainer: {
     width: 75,
     height: 75,
-    borderRadius: 22,
+    borderRadius: radius.logo,
     backgroundColor: colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
     alignSelf: 'center',
-    marginBottom: 15,
+    marginBottom: spacing.comfortable,
   },
 
   logo: {
-    fontSize: 36,
-    fontWeight: 'bold',
+    fontSize: typography.fontSize.brand,
+    fontWeight: typography.fontWeight.bold,
     color: colors.primary,
     textAlign: 'center',
   },
 
   subtitle: {
-    fontSize: 15,
+    fontSize: typography.fontSize.bodyMedium,
     color: colors.textSecondary,
     textAlign: 'center',
-    marginTop: 8,
-    marginBottom: 45,
+    marginTop: spacing.sm,
+    marginBottom: spacing.hero,
   },
 
   heading: {
-    fontSize: 28,
-    fontWeight: 'bold',
+    fontSize: typography.fontSize.screenTitle,
+    fontWeight: typography.fontWeight.bold,
     color: colors.text,
   },
 
   description: {
     color: colors.textSecondary,
-    marginTop: 8,
-    marginBottom: 30,
+    marginTop: spacing.sm,
+    marginBottom: spacing.spacious,
   },
 
   label: {
-    fontSize: 15,
-    fontWeight: '600',
+    fontSize: typography.fontSize.bodyMedium,
+    fontWeight: typography.fontWeight.semiBold,
     color: colors.text,
-    marginBottom: 8,
+    marginBottom: spacing.sm,
   },
 
   inputContainer: {
@@ -259,33 +301,33 @@ const styles = StyleSheet.create({
     backgroundColor: colors.white,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 12,
-    paddingHorizontal: 15,
-    marginBottom: 20,
+    borderRadius: radius.lg,
+    paddingHorizontal: spacing.comfortable,
+    marginBottom: spacing.xl,
     minHeight: 55,
   },
 
   input: {
     flex: 1,
-    paddingVertical: 15,
-    marginLeft: 10,
-    fontSize: 16,
+    paddingVertical: spacing.comfortable,
+    marginLeft: spacing.small,
+    fontSize: typography.fontSize.regular,
     color: colors.text,
   },
 
   eyeButton: {
-    minWidth: 48,
-    minHeight: 48,
+    minWidth: sizes.touchTarget,
+    minHeight: sizes.touchTarget,
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   button: {
     backgroundColor: colors.primary,
-    padding: 16,
-    borderRadius: 12,
+    padding: spacing.lg,
+    borderRadius: radius.lg,
     alignItems: 'center',
-    marginTop: 10,
+    marginTop: spacing.small,
     minHeight: 55,
     justifyContent: 'center',
   },
@@ -296,8 +338,8 @@ const styles = StyleSheet.create({
 
   buttonText: {
     color: colors.white,
-    fontSize: 17,
-    fontWeight: 'bold',
+    fontSize: typography.fontSize.cardTitle,
+    fontWeight: typography.fontWeight.bold,
   },
 
   footer: {
@@ -305,7 +347,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 15,
+    marginTop: spacing.comfortable,
   },
 
   footerText: {
@@ -313,14 +355,15 @@ const styles = StyleSheet.create({
   },
 
   registerButton: {
-    minHeight: 48,
-    minWidth: 48,
-    paddingHorizontal: 8,
+    minHeight: sizes.touchTarget,
+    minWidth: sizes.touchTarget,
+    paddingHorizontal: spacing.sm,
     justifyContent: 'center',
   },
 
   register: {
     color: colors.primary,
-    fontWeight: 'bold',
+    fontWeight: typography.fontWeight.bold,
   },
+
 });
