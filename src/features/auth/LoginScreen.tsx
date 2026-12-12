@@ -1,48 +1,44 @@
+import { radius, sizes, spacing } from "@/theme/spacing";
+import { typography } from "@/theme/typography";
 
-import { spacing, radius, sizes } from '@/theme/spacing';
-import { typography } from '@/theme/typography';
-
-import { useState } from 'react';
+import { useState } from "react";
 
 import {
+  ActivityIndicator,
+  Alert,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
-  StyleSheet,
-  Alert,
-  ScrollView,
-  ActivityIndicator,
   View,
-  KeyboardAvoidingView,
-  Keyboard,
-  Platform,
-} from 'react-native';
+} from "react-native";
 
-import { Feather } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Feather } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { loginUser } from '../../services/authService';
+import { loginUser } from "../../services/authService";
 
-import {
-  saveToken,
-  saveUserName,
-} from '../../services/storageService';
+import { saveToken, saveUserName } from "../../services/storageService";
 
-import { colors } from '../../theme/colors';
+import { colors } from "../../theme/colors";
 
 export default function LoginScreen() {
   const router = useRouter();
 
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
   // Login function
   const handleLogin = async () => {
     if (!username.trim() || !password.trim()) {
-      Alert.alert('Error', 'Please fill in all fields.');
+      Alert.alert("Error", "Please fill in all fields.");
       return;
     }
 
@@ -50,22 +46,16 @@ export default function LoginScreen() {
     setLoading(true);
 
     try {
-      const user = await loginUser(
-        username.trim(),
-        password
-      );
+      const user = await loginUser(username.trim(), password);
 
       await saveToken(user.accessToken);
       await saveUserName(user.firstName);
 
-      router.replace('/home');
-
+      router.replace("/home");
     } catch (error) {
       Alert.alert(
-        'Login Failed',
-        error instanceof Error
-          ? error.message
-          : 'Something went wrong'
+        "Login Failed",
+        error instanceof Error ? error.message : "Something went wrong",
       );
     } finally {
       setLoading(false);
@@ -74,13 +64,11 @@ export default function LoginScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-
       <KeyboardAvoidingView
         style={styles.keyboardContainer}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
         keyboardVerticalOffset={0}
       >
-
         <ScrollView
           style={styles.scrollView}
           contentContainerStyle={styles.container}
@@ -88,43 +76,26 @@ export default function LoginScreen() {
           keyboardDismissMode="none"
           showsVerticalScrollIndicator={true}
         >
-
           {/* App Logo */}
           <View style={styles.logoContainer}>
-            <Feather
-              name="globe"
-              size={40}
-              color={colors.white}
-            />
+            <Feather name="globe" size={40} color={colors.white} />
           </View>
 
-          <Text style={styles.logo}>
-            TravelMate
-          </Text>
+          <Text style={styles.logo}>TravelMate</Text>
 
-          <Text style={styles.subtitle}>
-            Explore the world with us
-          </Text>
+          <Text style={styles.subtitle}>Explore the world with us</Text>
 
-          <Text style={styles.heading}>
-            Welcome Back!
-          </Text>
+          <Text style={styles.heading}>Welcome Back!</Text>
 
           <Text style={styles.description}>
             Sign in to continue your journey.
           </Text>
 
           {/* Username */}
-          <Text style={styles.label}>
-            Username
-          </Text>
+          <Text style={styles.label}>Username</Text>
 
           <View style={styles.inputContainer}>
-            <Feather
-              name="user"
-              size={20}
-              color={colors.textSecondary}
-            />
+            <Feather name="user" size={20} color={colors.textSecondary} />
 
             <TextInput
               style={styles.input}
@@ -139,16 +110,10 @@ export default function LoginScreen() {
           </View>
 
           {/* Password */}
-          <Text style={styles.label}>
-            Password
-          </Text>
+          <Text style={styles.label}>Password</Text>
 
           <View style={styles.inputContainer}>
-            <Feather
-              name="lock"
-              size={20}
-              color={colors.textSecondary}
-            />
+            <Feather name="lock" size={20} color={colors.textSecondary} />
 
             <TextInput
               style={styles.input}
@@ -167,13 +132,11 @@ export default function LoginScreen() {
               onPress={() => setShowPassword(!showPassword)}
               accessibilityRole="button"
               accessibilityLabel={
-                showPassword
-                  ? 'Hide password'
-                  : 'Show password'
+                showPassword ? "Hide password" : "Show password"
               }
             >
               <Feather
-                name={showPassword ? 'eye-off' : 'eye'}
+                name={showPassword ? "eye-off" : "eye"}
                 size={20}
                 color={colors.textSecondary}
               />
@@ -182,10 +145,7 @@ export default function LoginScreen() {
 
           {/* Sign In Button */}
           <TouchableOpacity
-            style={[
-              styles.button,
-              loading && styles.disabledButton,
-            ]}
+            style={[styles.button, loading && styles.disabledButton]}
             onPress={handleLogin}
             disabled={loading}
             accessibilityRole="button"
@@ -193,43 +153,33 @@ export default function LoginScreen() {
             {loading ? (
               <ActivityIndicator color={colors.white} />
             ) : (
-              <Text style={styles.buttonText}>
-                Sign In
-              </Text>
+              <Text style={styles.buttonText}>Sign In</Text>
             )}
           </TouchableOpacity>
 
           {/* Registration Navigation */}
           <View style={styles.footer}>
-            <Text style={styles.footerText}>
-              Don't have an account?
-            </Text>
+            <Text style={styles.footerText}>Don&apos;t have an account?</Text>
 
             <TouchableOpacity
               style={styles.registerButton}
               onPress={() => {
                 Keyboard.dismiss();
-                router.push('/register');
+                router.push("/register");
               }}
               disabled={loading}
               accessibilityRole="button"
             >
-              <Text style={styles.register}>
-                Register
-              </Text>
+              <Text style={styles.register}>Register</Text>
             </TouchableOpacity>
           </View>
-
         </ScrollView>
-
       </KeyboardAvoidingView>
-
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,
@@ -245,7 +195,7 @@ const styles = StyleSheet.create({
 
   container: {
     flexGrow: 1,
-    justifyContent: 'center',
+    justifyContent: "center",
     padding: spacing.section,
     backgroundColor: colors.background,
   },
@@ -255,9 +205,9 @@ const styles = StyleSheet.create({
     height: 75,
     borderRadius: radius.logo,
     backgroundColor: colors.primary,
-    justifyContent: 'center',
-    alignItems: 'center',
-    alignSelf: 'center',
+    justifyContent: "center",
+    alignItems: "center",
+    alignSelf: "center",
     marginBottom: spacing.comfortable,
   },
 
@@ -265,13 +215,13 @@ const styles = StyleSheet.create({
     fontSize: typography.fontSize.brand,
     fontWeight: typography.fontWeight.bold,
     color: colors.primary,
-    textAlign: 'center',
+    textAlign: "center",
   },
 
   subtitle: {
     fontSize: typography.fontSize.bodyMedium,
     color: colors.textSecondary,
-    textAlign: 'center',
+    textAlign: "center",
     marginTop: spacing.sm,
     marginBottom: spacing.hero,
   },
@@ -296,8 +246,8 @@ const styles = StyleSheet.create({
   },
 
   inputContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     backgroundColor: colors.white,
     borderWidth: 1,
     borderColor: colors.border,
@@ -318,18 +268,18 @@ const styles = StyleSheet.create({
   eyeButton: {
     minWidth: sizes.touchTarget,
     minHeight: sizes.touchTarget,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
   },
 
   button: {
     backgroundColor: colors.primary,
     padding: spacing.lg,
     borderRadius: radius.lg,
-    alignItems: 'center',
+    alignItems: "center",
     marginTop: spacing.small,
     minHeight: 55,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
 
   disabledButton: {
@@ -343,10 +293,10 @@ const styles = StyleSheet.create({
   },
 
   footer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    alignItems: 'center',
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    alignItems: "center",
     marginTop: spacing.comfortable,
   },
 
@@ -358,12 +308,11 @@ const styles = StyleSheet.create({
     minHeight: sizes.touchTarget,
     minWidth: sizes.touchTarget,
     paddingHorizontal: spacing.sm,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
 
   register: {
     color: colors.primary,
     fontWeight: typography.fontWeight.bold,
   },
-
 });
